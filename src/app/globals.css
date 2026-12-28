@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-midnight: #08080b;
+  --color-charcoal: #141414;
+  --color-surface: #101014;
+  --color-gold: #d4b477;
+  --color-gold-soft: #e6cca0;
+  --color-ivory: #f5f0e8;
+  --color-muted: #a7a7a7;
+
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-display: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-midnight: #08080b;
+  --bg-charcoal: #141414;
+  --accent-gold: #d4b477;
+  --text-ivory: #f5f0e8;
+  --text-grey: #a7a7a7;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #08080b;
+  color: #f5f0e8;
+  overflow-x: clip;
+}
+
+body {
+  background-color: #08080b;
+  color: #f5f0e8;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom subtle film grain overlay */
+.cinema-grain {
+  background-image: radial-gradient(rgba(245, 240, 232, 0.04) 1px, transparent 0);
+  background-size: 3px 3px;
+}
+
+/* Gold hairline divider */
+.gold-rule {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(212, 180, 119, 0.6) 50%,
+    transparent 100%
+  );
+}
+
+/* Subtle luxury scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #08080b;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 180, 119, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 180, 119, 0.65);
+}
+
+/* 3D stage helpers */
+.perspective-arena {
+  perspective: 1450px;
+  perspective-origin: 50% 48%;
+}
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Desktop custom cursor hiding when active */
+@media (hover: hover) and (pointer: fine) {
+  body.custom-cursor-active,
+  body.custom-cursor-active a,
+  body.custom-cursor-active button {
+    cursor: none !important;
+  }
+}
+
+/* Gentle floating keyframes for hero & decorative plates */
+@keyframes floatSlowA {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0);
+  }
+}
+
+@keyframes floatSlowB {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, 13px, 0);
+  }
+}
+
+@keyframes goldPulse {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.animate-float-a {
+  animation: floatSlowA 8.5s ease-in-out infinite;
+}
+.animate-float-b {
+  animation: floatSlowB 10.5s ease-in-out infinite;
+}
+.animate-gold-pulse {
+  animation: goldPulse 4.5s ease-in-out infinite;
+}
+
+/* Selection styling */
+::selection {
+  background-color: rgba(212, 180, 119, 0.3);
+  color: #f5f0e8;
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-a,
+  .animate-float-b,
+  .animate-gold-pulse {
+    animation: none !important;
+  }
+}
